@@ -25,3 +25,8 @@ type OnlyAny<T extends IsAny<T> extends true ? any : never> = T;
 type B = OnlyAny<any>;
 // @ts-expect-error
 type C = OnlyAny<string>;
+
+type OnlyAnyTuple<T extends IsAny<T> extends true ? [any] : never> = T;
+type D = OnlyAnyTuple<any>;
+// @ts-expect-error
+type E = OnlyAnyTuple<[string]>;
